@@ -1,0 +1,90 @@
+{% extends "portraits/base.html" %}
+{% load static %}
+
+{% block title %}{{ portrait.title }} — Living ASCII Studio{% endblock %}
+
+{% block content %}
+<div id="viewerRoot"
+     data-api-url="{% url 'portraits:portrait_data_api' pk=portrait.id %}"
+     class="relative w-screen h-screen overflow-hidden flex items-center justify-center bg-neutral-950 select-none">
+
+    <!-- Fullscreen True-Color ASCII Canvas -->
+    <canvas id="asciiCanvas" class="block cursor-crosshair"></canvas>
+
+    <!-- Top Subtle HUD Hint -->
+    <div class="fixed top-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none px-3.5 py-1 rounded-full bg-neutral-900/70 backdrop-blur border border-neutral-800/80 text-[11px] font-mono text-neutral-400">
+        Click anywhere for Shockwave • Scroll to Zoom • Drag to Pan
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingOverlay" class="absolute inset-0 flex items-center justify-center bg-neutral-950/90 z-20">
+        <p class="font-mono text-sm text-emerald-400 animate-pulse">Initializing Living ASCII Studio...</p>
+    </div>
+
+    <!-- Floating Studio Controls Bar -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-2 px-3.5 py-2 rounded-2xl bg-neutral-900/90 backdrop-blur-md border border-neutral-800 shadow-2xl text-xs max-w-[96vw]">
+        <a href="{% url 'portraits:upload_page' %}"
+           class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            + New
+        </a>
+
+        <!-- Color Theme Selector -->
+        <select id="themeSelect" aria-label="Color Theme"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 font-medium focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <option value="true">Color: True RGB</option>
+            <option value="bw">Color: Black &amp; White</option>
+            <option value="green">Color: Matrix Green</option>
+        </select>
+
+        <!-- Render Style Selector -->
+        <select id="styleSelect" aria-label="Render Style"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-800 text-emerald-300 font-medium focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <option value="edge">Style: HD Edge</option>
+            <option value="symbols">Style: Pure Symbols</option>
+            <option value="blocks">Style: Cyber Blocks</option>
+            <option value="green_matrix">Style: Green Matrix Flow</option>
+            <option value="matrix">Style: Color Matrix</option>
+        </select>
+
+        <!-- Motion Mode Selector -->
+        <select id="motionSelect" aria-label="Motion Mode"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-800 text-neutral-200 focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <option value="parallax">Motion: 3D Parallax</option>
+            <option value="wave">Motion: Cyber Wave</option>
+            <option value="off">Motion: Static</option>
+        </select>
+
+        <!-- Live Clarity Control -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neutral-950/90 border border-neutral-800">
+            <label for="claritySlider" class="text-neutral-400">Clarity</label>
+            <input id="claritySlider" type="range" min="0" max="75" value="44"
+                   class="w-16 sm:w-20 accent-emerald-500 cursor-pointer" />
+            <span id="clarityVal" class="font-mono text-emerald-400 w-7 text-right">44%</span>
+        </div>
+
+        <button id="resetViewBtn" type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            Reset View
+        </button>
+
+        <button id="copyLinkBtn" type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            Share
+        </button>
+
+        <button id="downloadPngBtn" type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-emerald-300 border border-emerald-500/30 transition">
+            PNG
+        </button>
+
+        <button id="downloadHtmlBtn" type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-semibold transition">
+            Live HTML
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'portraits/js/canvas_engine.js' %}"></script>
+{% endblock %}

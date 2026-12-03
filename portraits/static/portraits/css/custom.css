@@ -1,0 +1,14 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+#asciiCanvas {
+    display: block;
+
+}
+
+.canvas-glow {
+    filter: contrast(1.08) saturate(1.12) drop-shadow(0 0 18px rgba(255, 255, 255, 0.06));
+}
